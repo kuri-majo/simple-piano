@@ -21,7 +21,9 @@ this app.
   computer keyboard, mapped by physical key code (bottom row `KeyZ`…`Period`
   = white keys A3–B4, `KeyQ`…`KeyI` = C5–C6, the row above each for black
   keys), so the layout works on QWERTZ/AZERTY too. `KEY_CODES` in
-  `piano.js` must have exactly one entry per note.
+  `piano.js` must have exactly one entry per note. Shortcut labels
+  (`<kbd data-code>`) show the user's real layout via the Keyboard Map
+  API in Chromium browsers; other browsers show US-layout letters.
 - Staff: recent notes scroll left to right; notes pressed while the latest
   note is still held stack into a chord. Sharps are spelled as sharps
   (C♯, not D♭).

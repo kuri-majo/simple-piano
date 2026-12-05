@@ -36,10 +36,26 @@ const KEY_CODES = [
   "KeyI", // C6
 ];
 
+// Fallback labels (US layout), used until/unless the browser tells us the
+// user's actual layout — see applyKeyboardLayout().
 const KEY_NAMES = { Comma: ",", Period: "." };
 
 function keyName(code) {
   return KEY_NAMES[code] ?? code.replace(/^Key|^Digit/, "");
+}
+
+// Relabel every <kbd data-code> with the character that physical key types
+// on the user's layout (e.g. KeyZ → "Y" on German QWERTZ, KeyQ → "A" on
+// AZERTY). The Keyboard Map API only exists in Chromium-based browsers;
+// elsewhere the US-layout labels stay.
+function applyKeyboardLayout() {
+  if (!navigator.keyboard || !navigator.keyboard.getLayoutMap) return;
+  navigator.keyboard.getLayoutMap().then((layout) => {
+    for (const el of document.querySelectorAll("kbd[data-code]")) {
+      const ch = layout.get(el.dataset.code);
+      if (ch) el.textContent = ch.toLocaleUpperCase();
+    }
+  }).catch(() => { /* e.g. not allowed in this context: keep fallbacks */ });
 }
 
 function noteInfo(midi) {
@@ -143,7 +159,7 @@ function buildKeyboard() {
 
     const label = document.createElement("span");
     label.className = "label";
-    label.innerHTML = `<span>${note.label}</span><kbd>${keyName(KEY_CODES[i])}</kbd>`;
+    label.innerHTML = `<span>${note.label}</span><kbd data-code="${KEY_CODES[i]}">${keyName(KEY_CODES[i])}</kbd>`;
     el.appendChild(label);
 
     if (note.sharp) {
@@ -414,5 +430,8 @@ function fitStaff() {
 window.addEventListener("resize", fitStaff);
 
 buildKeyboard();
+applyKeyboardLayout();
+// The user may switch keyboard layouts while the page is open.
+window.addEventListener("focus", applyKeyboardLayout);
 renderStaff();
 fitStaff();
