@@ -143,6 +143,8 @@ h1 {
   font-size: 12px;
   cursor: pointer;
   transition: background-color 60ms;
+  /* Pressed keys already change colour; drop the mobile tap flash. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .key.white {
