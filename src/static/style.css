@@ -230,20 +230,25 @@ h1 {
     max-width: none;
     height: 100vh;
     height: 100dvh;
-    padding: 8px 16px 10px;
+    padding: 4px 16px 10px;
   }
 
-  header { margin-bottom: 6px; }
-  h1 { font-size: 1.05rem; }
-  .toggle { font-size: 0.8rem; }
+  /* Every pixel of height counts here: drop the title and keep only a
+     slim row for the labels switch. */
+  header {
+    justify-content: flex-end;
+    margin-bottom: 4px;
+  }
+  h1 { display: none; }
+  .toggle { font-size: 0.75rem; }
 
-  /* Staff and keyboard split the remaining height 2:3. */
+  /* Staff and keyboard split the remaining height 2:3 … */
   .staff-wrap {
     flex: 2 1 0;
     min-height: 0;
     display: flex;
     padding: 2px 8px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   #staff {
@@ -269,8 +274,18 @@ h1 {
     height: auto;
   }
 
-  /* The shortcut hint is about a physical keyboard. */
+  /* Shortcuts are for a physical keyboard: hide the hint and the key
+     letters, which also keeps labels clear of the shorter black keys. */
   .hint { display: none; }
+  .key .label kbd { display: none; }
+}
+
+/* … except on very short screens (small phones in landscape, Safari bars
+   showing), where 2:3 leaves the staff too small to read: split evenly. */
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 360px),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 300px) {
+  .staff-wrap { flex-grow: 1; }
+  .keyboard-wrap { flex-grow: 1; }
 }
 
 @media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
