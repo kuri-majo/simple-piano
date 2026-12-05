@@ -326,3 +326,71 @@ h1 {
     transform: translateX(100vw) rotate(90deg);
   }
 }
+
+/* --- Rotation hint -------------------------------------------------------
+   First visit in the rotated layout: a card (rotated with the page) shows
+   which way to turn the phone. Turning it counter-clockwise makes the page
+   upright; with rotation lock on, the other way would show it upside down.
+   Dismissed for good with a tap (piano.js). */
+
+.rotate-hint { display: none; }
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+  html:not(.rotate-hint-dismissed) .rotate-hint {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+  }
+}
+
+.rotate-hint-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 80%;
+  padding: 20px 28px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.15);
+  text-align: center;
+}
+
+.rotate-hint-card p { margin: 0; }
+#rotate-hint-title { font-weight: 600; margin-top: 12px; }
+.rotate-hint-sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+/* The phone is drawn upright in page coordinates; since the page itself is
+   rotated 90° clockwise, starting at rotate(90deg) shows it the way the
+   user holds it now (upright), and turning back to 0 is the
+   counter-clockwise turn they should make. */
+.rotate-hint-phone {
+  width: 32px;
+  height: 52px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: rotate-hint-turn 2.4s ease-in-out infinite;
+}
+
+@keyframes rotate-hint-turn {
+  0%, 20% { transform: rotate(90deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+
+.rotate-hint-arrow { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-hint-phone { animation: none; transform: rotate(90deg); }
+  .rotate-hint-arrow {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--accent);
+    margin-top: 6px;
+  }
+}

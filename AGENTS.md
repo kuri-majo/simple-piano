@@ -33,6 +33,8 @@ this app.
   in portrait that layout is drawn rotated 90° with CSS (`style.css`, end
   of file). In that mode the staff sets `--staff-fill: 1`, and
   `sizeStaff()` in `piano.js` widens the drawing to the box's aspect ratio.
+  On first visit the rotated layout shows a one-time "turn your phone"
+  card (`#rotate-hint`), dismissed for good via `localStorage`.
 - Staff glyphs (clef, note heads, ♯) use Bravura, a SMuFL engraving font,
   served unmodified from `src/static/fonts/` (SIL OFL 1.1, license file
   alongside — keep it there, and don't subset/modify the font without

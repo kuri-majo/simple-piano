@@ -445,6 +445,22 @@ function renderStaff() {
 // Resizes include phone rotation, which switches layouts.
 window.addEventListener("resize", renderStaff);
 
+// Rotation hint (portrait phones, see style.css): once dismissed, never
+// again. Storage can be unavailable (private mode etc.) — then it simply
+// shows again next visit.
+const ROTATE_HINT_KEY = "simple-piano.rotate-hint-dismissed";
+try {
+  if (localStorage.getItem(ROTATE_HINT_KEY)) {
+    document.documentElement.classList.add("rotate-hint-dismissed");
+  }
+} catch { /* ignore */ }
+
+document.getElementById("rotate-hint").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  document.documentElement.classList.add("rotate-hint-dismissed");
+  try { localStorage.setItem(ROTATE_HINT_KEY, "1"); } catch { /* ignore */ }
+});
+
 buildKeyboard();
 applyKeyboardLayout();
 // The user may switch keyboard layouts while the page is open.

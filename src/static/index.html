@@ -31,6 +31,19 @@
       <kbd data-code="KeyQ">Q</kbd>–<kbd data-code="KeyI">I</kbd> for C5–C6,
       and the row above each for the black keys.
     </p>
+
+    <!-- Shown once, only in the rotated portrait-phone layout (style.css). -->
+    <div id="rotate-hint" class="rotate-hint" role="dialog" aria-labelledby="rotate-hint-title">
+      <div class="rotate-hint-card">
+        <svg class="rotate-hint-phone" viewBox="0 0 40 64" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="60" rx="7" />
+          <line x1="15" y1="56" x2="25" y2="56" />
+        </svg>
+        <span class="rotate-hint-arrow" aria-hidden="true">↺</span>
+        <p id="rotate-hint-title">Turn your phone sideways to play</p>
+        <p class="rotate-hint-sub">Tap anywhere to continue</p>
+      </div>
+    </div>
   </main>
   <script src="piano.js"></script>
 </body>
