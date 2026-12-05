@@ -45,7 +45,9 @@
 /* Mobile: no double-tap-to-zoom (quick repeated taps are normal on a
    piano), but panning and two-finger pinch zoom still work. Applies to the
    whole page because touch-action is resolved across an element's
-   ancestors. The keyboard itself overrides this with touch-action: none. */
+   ancestors. The keyboard itself overrides this with touch-action: none.
+   iOS Safari doesn't fully honour either, so piano.js also cancels the
+   touch events behind double-tap zoom. */
 html { touch-action: manipulation; }
 
 body {

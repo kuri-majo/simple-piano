@@ -230,6 +230,22 @@ for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
   keyboardEl.addEventListener(type, (e) => movePointerTo(e.pointerId, null));
 }
 
+// iOS Safari ignores touch-action: none and doesn't let a cancelled
+// pointerdown stop its gestures, so quick repeated taps on keys would zoom.
+// Cancelling the raw touchstart stops zoom/scroll on the keyboard; the
+// pointer events above are dispatched before it and still fire.
+keyboardEl.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+
+// Rest of the page: touch-action: manipulation (style.css) covers most
+// browsers, but iOS Safari can still double-tap-zoom. Cancel the second of
+// two quick single-finger taps; two-finger pinch zoom is unaffected.
+let lastTouchEnd = -Infinity;
+document.addEventListener("touchend", (e) => {
+  const singleFinger = e.touches.length === 0 && e.changedTouches.length === 1;
+  if (singleFinger && e.timeStamp - lastTouchEnd < 350) e.preventDefault();
+  lastTouchEnd = e.timeStamp;
+}, { passive: false });
+
 // Computer keyboard input.
 const codeToMidi = new Map(KEY_CODES.map((code, i) => [code, FIRST_MIDI + i]));
 
