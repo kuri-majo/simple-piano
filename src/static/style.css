@@ -53,6 +53,12 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* It's an instrument, not a document: a long press anywhere (hint text,
+     note names, title) shouldn't start a text selection or open the iOS
+     copy/look-up callout. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 main {
