@@ -42,6 +42,12 @@
 
 * { box-sizing: border-box; }
 
+/* Mobile: no double-tap-to-zoom (quick repeated taps are normal on a
+   piano), but panning and two-finger pinch zoom still work. Applies to the
+   whole page because touch-action is resolved across an element's
+   ancestors. The keyboard itself overrides this with touch-action: none. */
+html { touch-action: manipulation; }
+
 body {
   margin: 0;
   background: var(--bg);
