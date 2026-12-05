@@ -237,7 +237,10 @@ h1 {
     max-width: none;
     height: 100vh;
     height: 100dvh;
-    padding: 4px 16px 10px;
+    /* Keep the keys' ends away from the screen edge: iOS reserves edge
+       swipes (Safari back, Home), and a glissando starting at a key's end
+       would otherwise trigger them. */
+    padding: 4px 16px calc(24px + env(safe-area-inset-bottom));
   }
 
   /* Every pixel of height counts here: drop the title and keep only a
@@ -288,6 +291,15 @@ h1 {
      letters, which also keeps labels clear of the shorter black keys. */
   .hint { display: none; }
   .key .label kbd { display: none; }
+}
+
+/* Native landscape: the keyboard's first and last keys also sit next to
+   the left/right screen edges (Safari's swipe-back starts at the left). */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  main {
+    padding-left: calc(24px + env(safe-area-inset-left));
+    padding-right: calc(24px + env(safe-area-inset-right));
+  }
 }
 
 /* … except on very short screens (small phones in landscape, Safari bars
