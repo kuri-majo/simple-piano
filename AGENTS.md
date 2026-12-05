@@ -27,6 +27,12 @@ this app.
 - Staff: recent notes scroll left to right; notes pressed while the latest
   note is still held stack into a chord. Sharps are spelled as sharps
   (C♯, not D♭).
+- Phones are always landscape: a touch screen up to 600px wide in portrait
+  or 500px tall in landscape gets a full-screen layout (staff and keyboard
+  split the height, shortcut hint hidden). iOS can't lock orientation, so
+  in portrait that layout is drawn rotated 90° with CSS (`style.css`, end
+  of file). In that mode the staff sets `--staff-fill: 1`, and
+  `sizeStaff()` in `piano.js` widens the drawing to the box's aspect ratio.
 - Staff glyphs (clef, note heads, ♯) use Bravura, a SMuFL engraving font,
   served unmodified from `src/static/fonts/` (SIL OFL 1.1, license file
   alongside — keep it there, and don't subset/modify the font without

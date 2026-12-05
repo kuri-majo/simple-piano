@@ -206,3 +206,87 @@ h1 {
   /* Black keys are too narrow for "C♯4" here; keep just the shortcut. */
   .key.black .label > span { display: none; }
 }
+
+/* --- Phones: always landscape -------------------------------------------
+   Phones get a full-screen layout where staff and keyboard share the
+   height. iOS Safari doesn't let pages lock orientation, so in portrait the
+   whole layout is drawn rotated by 90°: turn the phone sideways to play. If
+   the OS does rotate the browser (rotation lock off), the landscape query
+   applies instead and nothing is rotated. Tablets and desktops (larger
+   screens or no touch) are unaffected. */
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    padding: 8px 16px 10px;
+  }
+
+  header { margin-bottom: 6px; }
+  h1 { font-size: 1.05rem; }
+  .toggle { font-size: 0.8rem; }
+
+  /* Staff and keyboard split the remaining height 2:3. */
+  .staff-wrap {
+    flex: 2 1 0;
+    min-height: 0;
+    display: flex;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+
+  #staff {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    /* Read by piano.js: widen the drawing to this box's aspect ratio
+       instead of scaling a fixed-width drawing down into it. */
+    --staff-fill: 1;
+  }
+
+  #staff .note-name { font-size: 15px; }
+
+  .keyboard-wrap {
+    flex: 3 1 0;
+    min-height: 0;
+    display: flex;
+    padding-bottom: 0;
+  }
+
+  .keyboard {
+    flex: 1;
+    height: auto;
+  }
+
+  /* The shortcut hint is about a physical keyboard. */
+  .hint { display: none; }
+}
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+  /* Lay out at landscape size (viewport height × width), then rotate 90°
+     clockwise about the top-left corner and shift right by the viewport
+     width, so the content exactly covers the screen sideways. */
+  main {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    height: 100dvw;
+    transform-origin: top left;
+    transform: translateX(100vw) rotate(90deg);
+  }
+
+  /* There's room for "C♯4" on black keys again at landscape width. */
+  .key.black .label > span { display: inline; }
+}

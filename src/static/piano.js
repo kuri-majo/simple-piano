@@ -268,7 +268,8 @@ const SPACE = 12; // distance between staff lines
 const BOTTOM_LINE_Y = 110; // E4
 const BOTTOM_LINE_DIATONIC = 30; // E4
 const STAFF_LEFT = 8;
-let viewWidth = 800; // narrower on small screens so notes stay readable
+let viewWidth = 800; // set per render by sizeStaff()
+let viewTop = 0;
 const FIRST_COLUMN_X = 100;
 const COLUMN_GAP = 62;
 const NAMES_TOP_Y = 160;
@@ -346,7 +347,30 @@ function drawLedgerLines(g, headLeft, diatonic) {
   }
 }
 
+// Picks the drawing's width (in staff units) before each render. Normally
+// a fixed width, narrower on small screens so notes stay readable. When the
+// CSS gives the staff a fixed box (phones, see style.css --staff-fill), the
+// width follows that box's aspect ratio so the drawing fills it, and the
+// empty strip above the highest possible note (C6) is cropped off.
+function sizeStaff() {
+  const fill = getComputedStyle(staffEl).getPropertyValue("--staff-fill").trim() === "1";
+  viewTop = fill ? 24 : 0;
+  const heightFor = (cols) =>
+    NAMES_TOP_Y + (Math.max(1, ...cols.map((c) => c.notes.length)) - 1) * NAME_LINE + 12 - viewTop;
+  const { clientWidth: w, clientHeight: h } = staffEl;
+  if (fill && w > 0 && h > 0) {
+    // Width depends on height here, so size for the whole history rather
+    // than just the visible columns (which depend on the width).
+    const viewHeight = heightFor(columns);
+    viewWidth = Math.min(1600, Math.max(420, Math.round((w / h) * viewHeight)));
+    return viewHeight;
+  }
+  viewWidth = w < 560 ? 420 : 800;
+  return heightFor(columns.slice(-maxColumns()));
+}
+
 function renderStaff() {
+  const viewHeight = sizeStaff();
   staffEl.replaceChildren();
   drawStaffLines();
 
@@ -414,24 +438,15 @@ function renderStaff() {
     });
   });
 
-  // Grow the drawing downwards if a big chord needs more name rows.
-  const rows = Math.max(1, ...visible.map((c) => c.notes.length));
-  staffEl.setAttribute("viewBox", `0 0 ${viewWidth} ${NAMES_TOP_Y + (rows - 1) * NAME_LINE + 12}`);
+  // The height grows downwards if a big chord needs more name rows.
+  staffEl.setAttribute("viewBox", `0 ${viewTop} ${viewWidth} ${viewHeight}`);
 }
 
-function fitStaff() {
-  const w = staffEl.clientWidth < 560 ? 420 : 800;
-  if (w !== viewWidth) {
-    viewWidth = w;
-    renderStaff();
-  }
-}
-
-window.addEventListener("resize", fitStaff);
+// Resizes include phone rotation, which switches layouts.
+window.addEventListener("resize", renderStaff);
 
 buildKeyboard();
 applyKeyboardLayout();
 // The user may switch keyboard layouts while the page is open.
 window.addEventListener("focus", applyKeyboardLayout);
 renderStaff();
-fitStaff();
