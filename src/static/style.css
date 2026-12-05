@@ -115,7 +115,7 @@ h1 {
 .keyboard {
   position: relative;
   display: flex;
-  min-width: 450px;
+  min-width: 510px; /* ~30px per white key */
   height: 220px;
   user-select: none;
   -webkit-user-select: none;

@@ -1,8 +1,9 @@
 # simple-piano
 
-A two-octave (C4–C6) playable piano in the browser. Pressing a key plays its
-note and draws it on a treble-clef staff above the keyboard. No sign-in: the
-Cloud Run service is deployed public (`--allow-unauthenticated`).
+A playable piano in the browser, A3–C6 (a bit over two octaves). Pressing
+a key plays its note and draws it on a treble-clef staff above the keyboard.
+No sign-in: the Cloud Run service is deployed public
+(`--allow-unauthenticated`).
 
 This repo is one of several independent apps linked from the organisatrix
 hub — see that repo's `AGENTS.md` for the shared conventions (single GCP
@@ -17,9 +18,10 @@ this app.
   audio files), and renders notes as SVG on a treble staff.
 - `src/main.py` is a Flask app that only serves those static files.
 - Input: mouse/touch (multi-touch and glissando via pointer events) and the
-  computer keyboard, mapped by physical key code (`KeyZ`…`KeyM` lower
-  octave, `KeyQ`…`KeyI` upper octave, the row above each for black keys),
-  so the layout works on QWERTZ/AZERTY too.
+  computer keyboard, mapped by physical key code (bottom row `KeyZ`…`Period`
+  = white keys A3–B4, `KeyQ`…`KeyI` = C5–C6, the row above each for black
+  keys), so the layout works on QWERTZ/AZERTY too. `KEY_CODES` in
+  `piano.js` must have exactly one entry per note.
 - Staff: recent notes scroll left to right; notes pressed while the latest
   note is still held stack into a chord. Sharps are spelled as sharps
   (C♯, not D♭).

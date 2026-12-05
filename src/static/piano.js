@@ -1,10 +1,10 @@
 "use strict";
 
 // ---------------------------------------------------------------------------
-// Notes: two octaves, C4 (MIDI 60) up to and including C6 (MIDI 84).
+// Notes: A3 (MIDI 57) up to and including C6 (MIDI 84).
 // ---------------------------------------------------------------------------
 
-const FIRST_MIDI = 60;
+const FIRST_MIDI = 57;
 const LAST_MIDI = 84;
 
 // Per pitch class: letter name, whether it's a sharp, and its diatonic step
@@ -25,12 +25,22 @@ const PITCH_CLASSES = [
 ];
 
 // Computer keyboard layout (by physical key, so it works on QWERTZ/AZERTY
-// too): bottom two rows = lower octave, top two rows = upper octave.
+// too), one entry per note from A3 up. Bottom row = white keys A3–B4 with
+// the home row above for their black keys (S sits between Z and X, and so
+// on, like on a piano); top row = white keys C5–C6 with the number row
+// for black keys.
 const KEY_CODES = [
-  "KeyZ", "KeyS", "KeyX", "KeyD", "KeyC", "KeyV", "KeyG", "KeyB", "KeyH", "KeyN", "KeyJ", "KeyM",
-  "KeyQ", "Digit2", "KeyW", "Digit3", "KeyE", "KeyR", "Digit5", "KeyT", "Digit6", "KeyY", "Digit7", "KeyU",
-  "KeyI",
+  "KeyZ", "KeyS", "KeyX", // A3 A♯3 B3
+  "KeyC", "KeyF", "KeyV", "KeyG", "KeyB", "KeyN", "KeyJ", "KeyM", "KeyK", "Comma", "KeyL", "Period", // C4–B4
+  "KeyQ", "Digit2", "KeyW", "Digit3", "KeyE", "KeyR", "Digit5", "KeyT", "Digit6", "KeyY", "Digit7", "KeyU", // C5–B5
+  "KeyI", // C6
 ];
+
+const KEY_NAMES = { Comma: ",", Period: "." };
+
+function keyName(code) {
+  return KEY_NAMES[code] ?? code.replace(/^Key|^Digit/, "");
+}
 
 function noteInfo(midi) {
   const pc = PITCH_CLASSES[midi % 12];
@@ -47,6 +57,7 @@ function noteInfo(midi) {
 
 const NOTES = [];
 for (let m = FIRST_MIDI; m <= LAST_MIDI; m++) NOTES.push(noteInfo(m));
+if (KEY_CODES.length !== NOTES.length) throw new Error("KEY_CODES must have one entry per note");
 
 // ---------------------------------------------------------------------------
 // Sound: a small additive "piano-ish" synth on the Web Audio API.
@@ -132,8 +143,7 @@ function buildKeyboard() {
 
     const label = document.createElement("span");
     label.className = "label";
-    const keyName = KEY_CODES[i].replace(/^Key|^Digit/, "");
-    label.innerHTML = `<span>${note.label}</span><kbd>${keyName}</kbd>`;
+    label.innerHTML = `<span>${note.label}</span><kbd>${keyName(KEY_CODES[i])}</kbd>`;
     el.appendChild(label);
 
     if (note.sharp) {
@@ -245,7 +255,7 @@ const STAFF_LEFT = 8;
 let viewWidth = 800; // narrower on small screens so notes stay readable
 const FIRST_COLUMN_X = 100;
 const COLUMN_GAP = 62;
-const NAMES_TOP_Y = 152;
+const NAMES_TOP_Y = 160;
 const NAME_LINE = 15;
 const MAX_HISTORY = 12;
 
